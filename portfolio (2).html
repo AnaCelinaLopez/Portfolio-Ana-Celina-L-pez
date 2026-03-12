@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Celina López — Comunicadora Social</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF5C3A;
+    --yellow: #FFD166;
+    --mint: #06D6A0;
+    --navy: #0D1B2A;
+    --cream: #FFF8F0;
+    --lilac: #C77DFF;
+    --ink: #1A1A2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5vw;
+    background: var(--cream);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -1px;
+  }
+
+  .nav-logo span { color: var(--coral); }
+
+  .proyecto-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--coral);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--coral);
+    padding-bottom: 1px;
+    transition: opacity 0.2s;
+  }
+  .proyecto-link:hover { opacity: 0.7; }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--coral); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 8vw 5vw 5vw 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '✦';
+    color: var(--coral);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 420px;
+    color: #444;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--coral);
+    color: white;
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .btn-secondary:hover {
+    background: var(--yellow);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5vw;
+  }
+
+  .hero-blob {
+    width: clamp(280px, 35vw, 480px);
+    height: clamp(280px, 35vw, 480px);
+    background: var(--yellow);
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 70%;
+    border: 3px solid var(--ink);
+    position: relative;
+    animation: morphBlob 8s ease-in-out infinite, fadeIn 0.8s ease both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  @keyframes morphBlob {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 70%; }
+    25% { border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%; }
+    50% { border-radius: 50% 50% 60% 40% / 40% 60% 50% 60%; }
+    75% { border-radius: 70% 30% 50% 50% / 30% 70% 40% 60%; }
+  }
+
+  .hero-blob-inner {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(4rem, 8vw, 9rem);
+    font-weight: 900;
+    color: var(--ink);
+    opacity: 0.08;
+    user-select: none;
+    letter-spacing: -5px;
+  }
+
+  .floating-chip {
+    position: absolute;
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 0.4rem;
+    box-shadow: 3px 3px 0 var(--ink);
+    animation: float 3s ease-in-out infinite;
+    white-space: nowrap;
+  }
+
+  .chip-1 { top: 20%; left: -10%; animation-delay: 0s; background: var(--mint); }
+  .chip-2 { bottom: 25%; right: -8%; animation-delay: 1s; background: var(--lilac); color: white; }
+  .chip-3 { top: 65%; left: -5%; animation-delay: 0.5s; background: var(--yellow); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--ink);
+    color: white;
+    padding: 1rem 0;
+    overflow: hidden;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 2rem;
+    animation: scroll 20s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .marquee-item::after {
+    content: '★';
+    color: var(--yellow);
+    font-style: normal;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 8vw; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--coral);
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SERVICIOS ── */
+  #servicios { background: var(--ink); color: white; }
+
+  #servicios .section-label { color: var(--yellow); }
+  #servicios .section-label::before { background: var(--yellow); }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .servicio-card {
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 18px;
+  }
+
+  .servicio-card:hover { transform: translateY(-6px); border-color: transparent; }
+  .servicio-card:hover::before { opacity: 1; }
+
+  .card-coral:hover { background: var(--coral); }
+  .card-mint:hover { background: var(--mint); color: var(--ink); }
+  .card-lilac:hover { background: var(--lilac); }
+
+  .servicio-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    position: relative; z-index: 1;
+  }
+
+  .servicio-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  .servicio-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    opacity: 0.75;
+    position: relative; z-index: 1;
+  }
+
+  .servicio-card ul {
+    list-style: none;
+    margin-top: 1.2rem;
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .servicio-card ul li {
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.1);
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* ── PROYECTOS ── */
+  #proyectos { background: var(--cream); }
+
+  .proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .proyecto-card {
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+  }
+
+  .proyecto-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .proyecto-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proyecto-img-1 { background: linear-gradient(135deg, var(--coral) 0%, var(--yellow) 100%); }
+  .proyecto-img-2 { background: linear-gradient(135deg, var(--mint) 0%, var(--lilac) 100%); }
+  .proyecto-img-3 { background: linear-gradient(135deg, var(--yellow) 0%, var(--coral) 100%); }
+
+  .proyecto-tipo {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .proyecto-body { padding: 1.8rem; }
+
+  .proyecto-body h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.7rem;
+  }
+
+  .proyecto-body p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 1.2rem;
+  }
+
+  .proyecto-stats {
+    display: flex; gap: 1.5rem;
+    border-top: 1px solid #eee;
+    padding-top: 1.2rem;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--coral);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.1rem;
+  }
+
+  /* ── SOBRE MI ── */
+  #sobre-mi {
+    background: var(--yellow);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+  }
+
+  #sobre-mi .section-label { color: var(--ink); }
+  #sobre-mi .section-label::before { background: var(--ink); }
+
+  .sobre-texto p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    max-width: 500px;
+  }
+
+  .sobre-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .skills-grupo h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    opacity: 0.6;
+  }
+
+  .skills-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .skill-tag {
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 0.2s;
+  }
+
+  .skill-tag:hover {
+    transform: translate(-2px, -2px);
+  }
+
+  .exp-badge {
+    background: var(--coral);
+    color: white;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    box-shadow: 4px 4px 0 var(--ink);
+    margin-top: 1rem;
+  }
+
+  .exp-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .exp-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    background: var(--ink);
+    color: white;
+    text-align: center;
+    padding: 8rem 8vw;
+  }
+
+  #contacto .section-label { color: var(--mint); justify-content: center; }
+  #contacto .section-label::before { background: var(--mint); }
+
+  #contacto .section-title { margin-bottom: 1.5rem; }
+
+  #contacto p {
+    font-size: 1rem;
+    opacity: 0.6;
+    max-width: 440px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .contacto-links {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .contacto-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: white;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 0.8rem 1.8rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .contacto-link:hover {
+    background: white;
+    color: var(--ink);
+    border-color: white;
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 2rem 8vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+  }
+
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    color: white;
+    font-size: 1.1rem;
+  }
+
+  .footer-logo span { color: var(--coral); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 4rem; }
+    .hero-right { display: none; }
+    .hero-left { padding: 6rem 6vw 3rem; }
+    #sobre-mi { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ana<span>Celina</span></div>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Disponible para proyectos freelance y remotos</span>
+    <h1>Comunico<br>lo que <em>importa.</em></h1>
+    <p class="hero-sub">Comunicadora Social especializada en campañas digitales, gestión de redes y comunicación institucional. Con formación en Growth Marketing y Publicidad en Redes, creo contenido que no solo se ve bien — cumple objetivos.</p>
+    <div class="hero-cta">
+      <a href="#proyectos" class="btn-primary">Ver mis trabajos →</a>
+      <a href="#contacto" class="btn-secondary">Hablemos</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-blob">
+      <span class="hero-blob-inner">CS</span>
+    </div>
+    <div class="floating-chip chip-1">📢 Comunicación pública</div>
+    <div class="floating-chip chip-2">✍️ Redacción estratégica</div>
+    <div class="floating-chip chip-3">📱 Redes sociales</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Comunicación institucional</span>
+    <span class="marquee-item">Gestión de redes sociales</span>
+    <span class="marquee-item">Redacción de contenidos</span>
+    <span class="marquee-item">Prensa y difusión</span>
+    <span class="marquee-item">Estrategia editorial</span>
+    <span class="marquee-item">Comunicación digital</span>
+    <span class="marquee-item">Comunicación institucional</span>
+    <span class="marquee-item">Gestión de redes sociales</span>
+    <span class="marquee-item">Redacción de contenidos</span>
+    <span class="marquee-item">Prensa y difusión</span>
+    <span class="marquee-item">Estrategia editorial</span>
+    <span class="marquee-item">Comunicación digital</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <span class="section-label">Lo que hago</span>
+  <h2 class="section-title" style="color:white">Mis<br><em style="color:var(--yellow);font-style:italic">servicios</em></h2>
+  <div class="servicios-grid">
+
+    <div class="servicio-card card-coral">
+      <span class="servicio-icon">🏛️</span>
+      <h3>Comunicación Institucional</h3>
+      <p>Diseño estrategias de comunicación para organismos, ONGs y empresas que necesitan transmitir su identidad con claridad y coherencia.</p>
+      <ul>
+        <li>Plan de comunicación</li>
+        <li>Comunicados de prensa</li>
+        <li>Mensajes clave</li>
+        <li>Narrativa institucional</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card card-mint">
+      <span class="servicio-icon">📱</span>
+      <h3>Redes Sociales & Community</h3>
+      <p>Gestión integral de cuentas, planificación de contenidos y construcción de comunidades digitales alineadas a los objetivos de cada organización.</p>
+      <ul>
+        <li>Calendario editorial</li>
+        <li>Copywriting</li>
+        <li>Análisis de métricas</li>
+        <li>Gestión de crisis</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card card-lilac">
+      <span class="servicio-icon">✍️</span>
+      <h3>Redacción & Contenidos</h3>
+      <p>Producción de textos que informan, persuaden y generan engagement: desde notas de blog hasta newsletters y guiones para video.</p>
+      <ul>
+        <li>Artículos y notas</li>
+        <li>Newsletters</li>
+        <li>Guiones</li>
+        <li>Informes y gacetillas</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <span class="section-label">Trabajos destacados</span>
+  <h2 class="section-title">Proyectos<br><em style="font-style:italic;color:var(--coral)">seleccionados</em></h2>
+  <div class="proyectos-grid">
+
+    <div class="proyecto-card">
+      <div class="proyecto-img proyecto-img-1">
+        <span>🌿</span>
+        <span class="proyecto-tipo">Comunicación digital</span>
+      </div>
+      <div class="proyecto-body">
+        <h3>Respira Córdoba</h3>
+        <p>Comunicación digital de un programa de cooperación internacional entre la Municipalidad de Córdoba y la Unión Europea para revitalizar el casco histórico. Gestión de contenidos, narrativa de marca y difusión de novedades e intervenciones urbanas.</p>
+        <a href="https://respira.cordoba.gob.ar" target="_blank" class="proyecto-link">Ver proyecto →</a>
+        <div class="proyecto-stats" style="margin-top:1.2rem">
+          <div class="stat">
+            <span class="stat-num">UE</span>
+            <span class="stat-label">Co-financiado</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Años activo</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">🏛️</span>
+            <span class="stat-label">Patrimonio histórico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proyecto-card">
+      <div class="proyecto-img proyecto-img-2">
+        <span>👩‍💻</span>
+        <span class="proyecto-tipo">Redes sociales</span>
+      </div>
+      <div class="proyecto-body">
+        <h3>Menos Brecha — Municipalidad de Córdoba</h3>
+        <p>Gestión de redes de un programa municipal de inclusión digital con foco en género. Estrategia de contenido, calendario editorial y construcción de comunidad para reducir la brecha tecnológica en mujeres y adultos mayores de Córdoba.</p>
+        <a href="https://www.instagram.com/menosbrecha.municba/" target="_blank" class="proyecto-link">Ver en Instagram →</a>
+        <div class="proyecto-stats" style="margin-top:1.2rem">
+          <div class="stat">
+            <span class="stat-num">6.5k</span>
+            <span class="stat-label">Seguidores</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">120k</span>
+            <span class="stat-label">Visualizaciones</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">+100%</span>
+            <span class="stat-label">Interacciones</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proyecto-card">
+      <div class="proyecto-img proyecto-img-3">
+        <span>🚀</span>
+        <span class="proyecto-tipo">Community & Contenidos</span>
+      </div>
+      <div class="proyecto-body">
+        <h3>Club de Emprendedores CBA</h3>
+        <p>Gestión de la comunidad digital de un programa municipal de emprendedurismo. Producción de contenidos orgánicos, estrategia editorial y comunicación de eventos, talleres y convocatorias para el ecosistema emprendedor cordobés.</p>
+        <a href="https://www.instagram.com/clubdeemprendedorescba/" target="_blank" class="proyecto-link">Ver en Instagram →</a>
+        <div class="proyecto-stats" style="margin-top:1.2rem">
+          <div class="stat">
+            <span class="stat-num">19k</span>
+            <span class="stat-label">Seguidores</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">72k</span>
+            <span class="stat-label">Visualizaciones</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">+785%</span>
+            <span class="stat-label">Alcance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proyecto-card">
+      <div class="proyecto-img" style="position:relative; overflow:hidden; padding:0;">
+        <div style="width:100%;height:200px;background:linear-gradient(135deg,#1A1A2E,#C77DFF);display:flex;align-items:center;justify-content:center;font-size:3rem;">🎬</div>
+        <span class="proyecto-tipo">Producción audiovisual</span>
+      </div>
+      
+      <div class="proyecto-body">
+        <h3>Habilidades Digitales — Don Bosco</h3>
+        <p>Producción y edición de 16 módulos del ciclo de formación "Habilidades Digitales para el Mundo Laboral y el Emprendedurismo" para Don Bosco Norte y CFP San Juan Bosco. Videos editados con identidad visual, subtítulos y pop-ups, listos para Google Classroom.</p>
+        <div class="proyecto-stats" style="margin-top:1.2rem">
+          <div class="stat">
+            <span class="stat-num">16</span>
+            <span class="stat-label">Módulos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">48</span>
+            <span class="stat-label">Cápsulas</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">🎓</span>
+            <span class="stat-label">Google Classroom</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="sobre-texto">
+    <span class="section-label">Sobre mí</span>
+    <h2 class="section-title">Hola, soy<br><em style="font-style:italic">Ana Celina</em></h2>
+    <p>Soy comunicadora social con 5 años de experiencia en la Secretaría de Ciudad Inteligente y Transformación Digital de la Municipalidad de Córdoba. Trabajé en proyectos de alto impacto: desde un programa co-financiado por la Unión Europea hasta comunidades digitales de inclusión y emprendedurismo.</p>
+    <p>Me formé en Growth Marketing y Publicidad en Redes porque creo que comunicar bien no alcanza — hay que comunicar con propósito y medir resultados. Pienso los contenidos desde la estrategia: alcance, engagement, conversión y posicionamiento.</p>
+    <a href="#contacto" class="btn-primary" style="margin-top:1rem">Trabajemos juntos →</a>
+  </div>
+
+  <div class="sobre-derecha">
+    <div class="skills-grupo">
+      <h4>Especialidades</h4>
+      <div class="skills-tags">
+        <span class="skill-tag">Comunicación institucional</span>
+        <span class="skill-tag">Campañas digitales</span>
+        <span class="skill-tag">Gestión de redes</span>
+        <span class="skill-tag">Growth Marketing</span>
+        <span class="skill-tag">Publicidad en redes</span>
+        <span class="skill-tag">Estrategia de contenido</span>
+        <span class="skill-tag">Copywriting</span>
+      </div>
+    </div>
+    <div class="skills-grupo">
+      <h4>Herramientas</h4>
+      <div class="skills-tags">
+        <span class="skill-tag">Meta Business Suite</span>
+        <span class="skill-tag">Meta Ads</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Google Analytics</span>
+        <span class="skill-tag">WordPress</span>
+        <span class="skill-tag">Mailchimp</span>
+      </div>
+    </div>
+    <div class="exp-badge">
+      <div class="exp-num">5+</div>
+      <div class="exp-text">años de experiencia en<br><strong>comunicación institucional</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <span class="section-label">Contacto</span>
+  <h2 class="section-title">¿Arrancamos<br><em style="font-style:italic;color:var(--yellow)">un proyecto?</em></h2>
+  <p>Estoy disponible para proyectos freelance y remotos. Escribime y charlamos sobre cómo puedo ayudar a tu organización o negocio.</p>
+  <div class="contacto-links">
+    <a href="mailto:anachelalopez@gmail.com" class="contacto-link">✉️ anachelalopez@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ana-celina-l%C3%B3pez-39049514b/" target="_blank" class="contacto-link">💼 LinkedIn</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ana<span>Celina</span></div>
+  <span>© 2025 — Ana Celina López · Comunicadora Social · Córdoba, Argentina</span>
+</footer>
+
+</body>
+</html>
